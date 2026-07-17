@@ -3,6 +3,7 @@ package ns
 import (
 	"fmt"
 	"os"
+	"path/filepath"
 	"testing"
 	"time"
 
@@ -11,6 +12,12 @@ import (
 	"github.com/longhorn/go-common-libs/test/fake"
 	"github.com/longhorn/go-common-libs/types"
 )
+
+func TestIsTopLevelDirectory(t *testing.T) {
+	root := filepath.VolumeName(filepath.Clean(os.TempDir())) + string(filepath.Separator)
+	assert.True(t, isTopLevelDirectory(filepath.Join(root, "one")))
+	assert.False(t, isTopLevelDirectory(filepath.Join(root, "one", "two")))
+}
 
 func testCaseCopyDirectory(t *testing.T) map[string]testCaseNamespaceMethods {
 	return map[string]testCaseNamespaceMethods{
